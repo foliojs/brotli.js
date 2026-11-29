@@ -1,6 +1,14 @@
-import base64 from 'base64-js';
 import { decompress } from './decode.js';
 import dictionaryData from './dictionary.bin.js';
+
+function fromBase64(b64) {
+  const binary = atob(b64);
+  const out = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    out[i] = binary.charCodeAt(i);
+  }
+  return out;
+};
 
 /**
  * The normal dictionary-data.js is quite large, which makes it 
@@ -10,6 +18,6 @@ import dictionaryData from './dictionary.bin.js';
  * it's own dictionary. 😜
  */
 export function initData() {
-  var compressed = base64.toByteArray(dictionaryData);
+  var compressed = fromBase64(dictionaryData);
   return decompress(compressed);
 }

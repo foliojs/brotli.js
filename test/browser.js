@@ -32,7 +32,7 @@ function bundle(entry, platform = 'browser') {
 async function verifyInBrowserContext(result) {
   // Keep Node globals outside the VM so the bundle must be self-contained.
   const module = new SourceTextModule(result.outputFiles[0].text, {
-    context: createContext({ TextDecoder })
+    context: createContext({ TextDecoder, atob })
   });
   await module.link(() => { throw new Error('Unexpected external browser dependency'); });
   await module.evaluate();
