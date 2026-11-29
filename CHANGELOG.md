@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.2.0 - 2026-11-28
+
  - Remove `base64-js` dependency
 
 ## 2.1.0 - 2026-10-10
