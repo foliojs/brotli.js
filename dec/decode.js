@@ -931,4 +931,4 @@ export function BrotliDecompress(input, output) {
   output.write(ringbuffer, pos & ringbuffer_mask);
 }
 
-BrotliDictionary.init();
+BrotliDictionary.init(decompress);
