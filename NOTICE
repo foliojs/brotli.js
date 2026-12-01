@@ -1,0 +1,10 @@
+The following files carry Google's copyright and Apache License 2.0 header and are licensed
+under the Apache License, Version 2.0; its text is in LICENSE-APACHE:
+
+  dec/bit_reader.js
+  dec/context.js
+  dec/decode.js
+  dec/dictionary-data.js
+  dec/dictionary.js
+  dec/prefix.js
+  dec/transform.js
