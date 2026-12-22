@@ -56,6 +56,12 @@ describe('browser ESM bundles', function() {
     assert.deepEqual(Array.from(browser.decompress(compressed)), Array.from(input));
   });
 
+  it('loads the browser dictionary without an import cycle back to the decoder', async function() {
+    const result = await bundle("export { decompress } from 'brotli/decompress';");
+    const dictionaryImports = result.metafile.inputs['dec/dictionary-browser.js'].imports;
+    assert(!dictionaryImports.some(entry => entry.path === 'dec/decode.js'));
+  });
+
   it('decodes with the standalone entry without including the encoder', async function() {
     const result = await bundle("export { decompress } from 'brotli/decompress';");
     const inputs = Object.keys(result.metafile.inputs);

@@ -1,4 +1,3 @@
-import { decompress } from './decode.js';
 import dictionaryData from './dictionary.bin.js';
 
 function fromBase64(b64) {
@@ -17,7 +16,7 @@ function fromBase64(b64) {
  * the dictionary, and on initial load, Brotli decompresses 
  * it's own dictionary. 😜
  */
-export function initData() {
+export function initData(decompress) {
   var compressed = fromBase64(dictionaryData);
   return decompress(compressed);
 }

@@ -19,8 +19,8 @@ import { initData } from '#dictionary-data';
 
 export let dictionary;
 
-export function init() {
-  dictionary = initData();
+export function init(decompress) {
+  dictionary = initData(decompress);
 }
 
 export const offsetsByLength = new Uint32Array([
