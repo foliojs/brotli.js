@@ -683,7 +683,8 @@ export function BrotliDecompress(input, output) {
     is_uncompressed = _out.is_uncompressed;
     
     if (_out.is_metadata) {
-      JumpToByteBoundary(br);
+      if (!JumpToByteBoundary(br))
+        throw new Error('Invalid padding bits');
       
       for (; meta_block_remaining_len > 0; --meta_block_remaining_len) {
         br.readMoreInput();
@@ -699,7 +700,8 @@ export function BrotliDecompress(input, output) {
     }
     
     if (is_uncompressed) {
-      br.bit_pos_ = (br.bit_pos_ + 7) & ~7;
+      if (!JumpToByteBoundary(br))
+        throw new Error('Invalid padding bits');
       CopyUncompressedBlockToOutput(output, meta_block_remaining_len, pos,
                                     ringbuffer, ringbuffer_mask, br);
       pos += meta_block_remaining_len;
@@ -927,6 +929,9 @@ export function BrotliDecompress(input, output) {
     /* Protect pos from overflow, wrap it around at every GB of input data */
     pos &= 0x3fffffff;
   }
+
+  if (!JumpToByteBoundary(br))
+    throw new Error('Invalid padding bits');
 
   output.write(ringbuffer, pos & ringbuffer_mask);
 }

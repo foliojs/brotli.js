@@ -90,6 +90,22 @@ describe('brotli', function() {
         assert.deepEqual(Buffer.from(result), expected);
       });
     });
+
+    [
+      ['after the last meta-block', '06', '0e', ''],
+      ['after the last compressed meta-block', '1b1600f88d946ede445586966c206f35483c7540098923', '1b1600f88d946ede445586966c206f35483c75400989a3', 'hello hello hello world'],
+      ['before an uncompressed meta-block', '20001061626303', '20003061626303', 'abc'],
+      ['after a metadata header', '2c000003', '2c800003', ''],
+    ].forEach(function([where, valid, corrupt, expected]) {
+      it(`should reject non-zero padding bits ${where}`, function() {
+        valid = Buffer.from(valid, 'hex');
+        corrupt = Buffer.from(corrupt, 'hex');
+        assert.equal(Buffer.from(decompress(valid)).toString(), expected);
+        assert.equal(zlib.brotliDecompressSync(valid).toString(), expected);
+        assert.throws(() => decompress(corrupt), /Invalid padding bits/);
+        assert.throws(() => zlib.brotliDecompressSync(corrupt), { code: /PADDING/ });
+      });
+    });
   });
 
   describe('roundtrip', function() {
