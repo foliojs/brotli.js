@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Fixed
+ - `decompress()` now throws when the padding bits after a metadata header,
+   before an uncompressed meta-block or after the last meta-block are not zero,
+   instead of decoding the corrupt stream (#65)
+
 ## 2.2.0 - 2026-11-28
 
  - Remove `base64-js` dependency
